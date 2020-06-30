@@ -20,7 +20,7 @@ ___
 
 The API stores a list of all the dictionaries and ontologies it uses in `ehrp-api-master/resources/DictsAndOntologies.json`.
 Open this file, and double check that all the dictionaries that you want your graph to use are present.
-If you want to use a dictionary that is not present, see the 'How to add a dictionary' page (pending).
+If you want to use a dictionary that is not present, see the [How to add a dictionary](https://github.com/keithZmudzinski/EHR_Parser/wiki/Adding-a-dictionary) page.
 
 The API stores a list of all the grammars that it uses in `ehrp-api-master/resources/GrammarParsingFunction.json`.
 Each entry in this file contains two mandatory pieces of information:
