@@ -1,5 +1,11 @@
+### Summary:
+1. Add .dic, .bin, and .inf files to the `Dictionaries` directory
+2. Update `DicstAndOntologies.json`
+
+### Description
 The API uses a number of dictionaries to recognize keywords and terms. A dictionary allows a graph to recognize a drug name e.g. <drug> in a graph matches with 'tylenol', because 'tylenol' is labeled as a drug in the RxNorm dictionary. 
 
+### Instructions start
 These dictionaries are stored in the `ehrp-api-master/resources/Dictionaries` directory.
 Each dictionary is comprised of three files. the .dic, .bin, and .inf. files.
 
@@ -16,4 +22,25 @@ For example:
 ```
 mesna,C0000294.N+DRUG+UMLS+IN+ATC
 ```
-This entry from the ATC_Ingredients.dic file specifies the term 'mesna', its identifier 'C0000294', and a list of attributes.
+This entry from the ATC_Ingredients.dic file specifies the term 'mesna', its identifier 'C0000294', and a list of attributes. Each entry must have the ontology it comes from as one of its attributes. The 'ATC' at the end of this entry designates this term as coming from the ATC ontology.
+
+___
+**DO:** 
+  1. Check that the dictionary you are adding follows this format.
+  2. Open the Unitex Visual IDE
+  3. Open the .dic file you are adding
+    + DELA --> Open...
+  4. Complile dictionary
+    + DELA --> Compress into FST
+  5. Now, .bin and .inf files are in the same location as the .dic file
+  6. Place all three files into the `ehrp-api-master/resources/Dictionaries` directory
+___
+
+The API tracks what dictionaries are available in the `ehrp-api-master/resources/DictsAndOntologies.json` file. 
+This json object has two keys:
+1. dictionaries: This is simply a list of all the .bin files that the API should consider when applying graphs to text.
+2. ontologies: This is a list of ontology names, as they appear in the .dic files.
+
+___
+**DO:** Add the file name of the newly added .bin file to the "dictionaries" list. If this dictionary uses any ontologies that are not already named in the "ontologies" list, add the new ontology name to the "ontologies" list.
+___
