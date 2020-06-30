@@ -1,9 +1,10 @@
 This page goes over the process of adding and integrating a language graph into the existing project.
 
 #### Summary
-1. Add graph to `GrammarParsingFunction.json`
-2. Add parsing function to `ConceptParser.py`
-3. Update master graph
+1. Place graph's .fst2 and .grf files into the `Grammars` directory
+2. Add graph to `GrammarParsingFunction.json`
+3. Add parsing function to `ConceptParser.py`
+4. Update master graph
 
 #### Pre-requisites
 Before we begin, you should have:
@@ -13,7 +14,9 @@ Before we begin, you should have:
 #### Instructions begin
 
 The API stores its graphs in the `ehrp-api-master/resources/Grammars` directory.
-Place your completed graph's .grf and .fst2 files into the `Grammars` directory.
+___
+**DO:** Place your completed graph's .grf and .fst2 files into the `Grammars` directory.
+___
 
 The API stores a list of all the dictionaries and ontologies it uses in `ehrp-api-master/resources/DictsAndOntologies.json`.
 Open this file, and double check that all the dictionaries that you want your graph to use are present.
