@@ -22,7 +22,8 @@ For example:
 ```
 mesna,C0000294.N+DRUG+UMLS+IN+ATC
 ```
-This entry from the ATC_Ingredients.dic file specifies the term 'mesna', its identifier 'C0000294', and a list of attributes. Each entry must have the ontology it comes from as one of its attributes. The 'ATC' at the end of this entry designates this term as coming from the ATC ontology.
+This entry from the ATC_Ingredients.dic file specifies the term 'mesna', its identifier 'C0000294', and a list of attributes.<br>
+Each entry must have the ontology it comes from as one of its attributes. The 'ATC' at the end of this entry designates this term as coming from the ATC ontology.
 
 ___
 **DO:** 
