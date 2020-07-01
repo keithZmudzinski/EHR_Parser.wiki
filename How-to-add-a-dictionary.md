@@ -30,10 +30,10 @@ ___
   1. Check that the dictionary you are adding follows the above format.
   2. Open the Unitex Visual IDE
   3. Open the .dic file you are adding
-    + DELA --> Open...
-  4. Complile dictionary
-    + DELA --> Compress into FST
-  5. Now, .bin and .inf files are in the same location as the .dic file
+      + DELA --> Open...
+  4. Create .bin and .inf files
+      + DELA --> Compress into FST
+  5. Now, the .bin and .inf files are in the same location as the .dic file
   6. Place all three files into the `ehrp-api-master/resources/Dictionaries` directory
 ___
 
