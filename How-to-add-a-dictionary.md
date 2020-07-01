@@ -27,7 +27,7 @@ Each entry must have the ontology it comes from as one of its attributes. The 'A
 
 ___
 **DO:** 
-  1. Check that the dictionary you are adding follows this format.
+  1. Check that the dictionary you are adding follows the above format.
   2. Open the Unitex Visual IDE
   3. Open the .dic file you are adding
     + DELA --> Open...
