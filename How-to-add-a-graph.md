@@ -9,7 +9,6 @@ This page goes over the process of adding and integrating a language graph into 
 #### Pre-requisites
 Before we begin, you should have:
 1. A completed graph constructed in the Unitex Visual IDE.
-2. The project source code downloaded.
 
 #### Instructions begin
 
@@ -27,12 +26,13 @@ Each entry in this file contains two mandatory pieces of information:
   + The name of the .fst2 file to use
   + The name of the parsing function responsible for parsing the results of this .fst2 file when the .fst2 file is applied to text.
 
-*Note*: A third optional piece of information can be added if the graph is a sub-graph of another graph already in-use by the API.
-This is necessary to ensure all graphs are called, and none are overlooked in the master graph.
+There is a third optional piece of information:
+  + If the graph is a sub-graph of another graph already in-use by the API.
+    + This is necessary to ensure all graphs are called, and none are overlooked in the master graph.
 ___
 **DO:** Inside `GrammarParsingFunction.json`, you need to add an entry for your graph.
 Just add your new graph's entry to the bottom of the existing list.
-For example, if a graph is named 'foo.fst2', and it is a subgraph, then we would add:
+For example, if a graph is named 'foo.fst2', and it is a sub-graph, then we would add:
 ```
 {
   "grammar": "foo.fst2",
@@ -49,6 +49,7 @@ The API uses the ConceptParser class to handle grammar specific actions. The Con
 We need to tell ConceptParser how to handle our newly added graph. To do this, we simply add a member function of the same name as designated in `GrammarParsingFunction.json`.
 ___
 **DO:** Add the parsing function at the bottom of `ConceptParser.py`. It needs to accept 4 arguments in total: self, contexts, id_dict, and onto_dict.
++ self: instance of class ConceptParser
 + contexts: The output of the associated graph after being applied to text.
 + id_dict: A dictionary where the keys are all terms in every ontology the API uses, all in lowercase. The values are the identifier of that term in an ontology.
 + onto_dict: A dictionary where the keys are all terms in every ontology the API uses, all in lowercase. The values are the names of the ontology that holds the associated key term.
@@ -57,17 +58,17 @@ ___
 Every parsing function (except for the masterParser) returns a dictionary. This dictionary looks like:
 ```
 {
-        name: '<name>',
-        instances: [
-            {
-                <nameOfAttribute1>: '<value>',
-                <nameOfAttribute2>: '<value>',
-                ...
-                <nameOfLastAttribute>: '<value>'
-            },
+    name: '<name>',
+    instances: [
+        {
+            <nameOfAttribute1>: '<value>',
+            <nameOfAttribute2>: '<value>',
             ...
-        ]
-    }
+            <nameOfLastAttribute>: '<value>'
+        },
+        ...
+    ]
+}
 ```
 
 + name: The name of the terms/objects the graph extracts from text. This should be singular e.g. 'drug' instead of 'drugs'.
@@ -75,7 +76,7 @@ Every parsing function (except for the masterParser) returns a dictionary. This 
 
 #### Sub-graphs
 Let's say you make a graph that searches for prescription dosages e.g. '10mg of Tylenol daily'. As part of this graph you make a graph that searches for drug names. You want to expose both the functionality of searching for the dosage as well as drugs names individually. <br>
-To do this, you must add both graphs in the manner described above, making sure to designate the sub graph as "sub_graph": "True" in `GrammarParsingFunction.json`
+To do this, you must add both graphs in the manner described above, making sure to designate the sub-graph as "sub_graph": "True" in `GrammarParsingFunction.json`
 
 #### Master graph
 The master graph combines all the top-level graphs (non-sub-graphs) in the API into one large graph.  This large graph and the designated sub-graphs are individually ran on the input text. This provides a fast method of applying all the graphs in the API.
@@ -86,5 +87,7 @@ ___
 + Using the same scheme as the other graphs inside master.grf, add your graph.
 + Make sure the output is typed correctly, otherwise errors will occur.
 + All graphs inside the master graph use the '\_\_ParsingFunction\_\_' delimiter.
++ Compile the modified master graph and replace the old master.grf and master.fst2 files in `Grammars` with the updated versions.
 ___
-Adding a graph to the master graph only applies to top-level graphs. No additional steps are need for sub-graphs.
+Adding a graph to the master graph only applies to top-level graphs. No additional steps are needed for sub-graphs.
+
